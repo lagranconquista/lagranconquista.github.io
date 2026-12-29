@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Gran Conquista en vivo</title>
+<meta name="description" content="Busca tu pueblo y mira si sigue en pie. El mapa de la partida, episodio a episodio.">
+<meta property="og:title" content="La Gran Conquista en vivo">
+<meta property="og:description" content="Busca tu pueblo y mira si sigue en pie.">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="arriba">
+  <div id="mapa">
+    <canvas id="lienzo" role="img" aria-label="Mapa de España con el territorio de cada imperio"></canvas>
+    <p id="contador"></p>
+    <p id="veredicto"></p>
+    <p id="aviso" role="status">Cargando el mapa…</p>
+    <div id="zoom"><button id="mas" type="button" aria-label="Acercar">+</button><button id="menos" type="button" aria-label="Alejar">−</button><button id="todo" type="button">España</button></div>
+  </div>
+  <div id="tiempo">
+    <button id="play" type="button" aria-label="Ver la partida desde el principio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <input id="linea" type="range" min="0" max="1" value="1" aria-label="Episodio que se muestra">
+    <button id="directo" type="button" aria-pressed="true"><span id="cual">Ahora</span></button>
+  </div>
+</div>
+<main>
+  <h1>La Gran Conquista</h1>
+  <p class="sub" id="estado">8.131 municipios de España y solo puede quedar uno.</p>
+  <div class="combo">
+    <label for="buscar">¿Sigue en pie tu pueblo?</label>
+    <input id="buscar" type="text" autocomplete="off" spellcheck="false" placeholder="Escribe su nombre" role="combobox" aria-expanded="false" aria-controls="lista">
+    <ul id="lista" role="listbox" hidden></ul>
+  </div>
+  <section id="ficha" hidden></section>
+  <section id="ultimo"></section>
+  <section id="clasif"></section>
+  <footer>
+    <p>Aquí solo sale lo que ya se ha visto en los episodios.</p>
+    <p class="redes"><a href="https://www.instagram.com/lagranconquista.es/">Instagram</a><a href="https://www.tiktok.com/@lagranconquista.es">TikTok</a></p>
+    <p class="fuente">Mapa: IGN / es-atlas. Población: INE 2026.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
