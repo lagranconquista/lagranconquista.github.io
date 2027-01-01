@@ -169,11 +169,18 @@ function historia(i) {
   }
   return h;
 }
+// Puesto final de un municipio caído, como en un battle royale: el primero en caer queda el último.
+// Si cae más de una vez (porque lo devuelven a la partida), vale la última.
+function puesto(i) {
+  let vivos = M.length, p = 0;
+  for (const [ep, , , , caen] of partida.b) { if (ep > ver) break; for (const c of caen) { if (c === i) p = vivos; vivos--; } }
+  return p;
+}
 function ficha() {
   const f = $('ficha'); f.hidden = elegido < 0; if (elegido < 0) return;
   
   const m = M[elegido], o = dueno[elegido], vivo = o === elegido, h = historia(elegido), t = imperios().get(o);
-  const cae = h.find((x) => x[1].startsWith('Cae')), prov = M.map((q, i) => i).filter((i) => M[i].prov === m.prov), quedan = prov.filter((i) => dueno[i] === i).length;
+  const cae = h.find((x) => x[1].startsWith('Cae')), prov = M.map((q, i) => i).filter((i) => M[i].prov === m.prov), quedan = prov.filter((i) => dueno[i] === i).length, top = vivo ? '' : `Top ${num(puesto(elegido))} de ${num(M.length)}`;
   let cerca = '';
   if (vivo) {
     const v = [...new Set(t.tierras.flatMap((i) => [...M[i].vecinos]).map((i) => dueno[i]))].filter((i) => i !== o).sort((a, b) => M[b].pob - M[a].pob);
@@ -182,9 +189,9 @@ function ficha() {
   }
   const muros = enDirecto && vivo ? partida.m[elegido] | 0 : 0;
   f.className = vivo ? '' : 'caido';
-  $('veredicto').textContent = `${m.nombre.split('/')[0]}: ${vivo ? 'sigue en pie' : `cayó en el ep. ${cae[0]}`}`; $('veredicto').className = f.className;
+  $('veredicto').textContent = `${m.nombre.split('/')[0]}: ${vivo ? 'sigue en pie' : `cayó, ${top.toLowerCase()}`}`; $('veredicto').className = f.className;
   f.innerHTML = `<p class="ver">${vivo ? 'Sigue en pie' : `Cayó en el episodio ${cae[0]}`}</p><h2>${esc(m.nombre)}</h2><p class="tenue">${PROV[m.prov]}, ${num(m.pob)} habitantes</p>`
-    + (vivo ? `<p>${t.tierras.length > 1 ? `Manda en ${t.tierras.length} municipios y ${num(t.pob)} habitantes.` : h.length ? 'De momento solo tiene su término.' : 'Todavía no ha peleado.'}${muros ? ' Le queda una muralla.' : ''}</p>` : `<p>Ahora es de ${boton(o)}, que tiene ${t.tierras.length} municipios.</p>`)
+    + (vivo ? `<p>${t.tierras.length > 1 ? `Manda en ${t.tierras.length} municipios y ${num(t.pob)} habitantes.` : h.length ? 'De momento solo tiene su término.' : 'Todavía no ha peleado.'}${muros ? ' Le queda una muralla.' : ''}</p>` : `<p class="top">${top}</p><p>Ahora es de ${boton(o)}, que tiene ${t.tierras.length} municipios.</p>`)
     + cerca + `<p class="tenue">${m.prov > 49 ? '' : `En la provincia quedan en pie ${num(quedan)} de ${num(prov.length)}.`}</p>`
     + (h.length ? `<ol>${h.map(([e, x]) => `<li><span>Ep. ${e}</span><div>${x}</div></li>`).join('')}</ol>` : '');
 }

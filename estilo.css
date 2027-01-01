@@ -31,7 +31,7 @@ label{display:block;margin:0 0 8px;font-weight:900;font-size:20px}
 #ficha{margin-top:16px;background:var(--fondo);border-radius:18px;padding:18px 16px}
 #ficha .ver{display:inline-block;margin:0 0 10px;padding:5px 14px;border-radius:99px;font-weight:900;background:var(--menta);color:var(--fondo)}#ficha.caido .ver{background:var(--coral);color:var(--fondo)}
 #ficha h2{font-size:28px;margin:0}#ficha p{margin:6px 0 0}#ficha .tenue{color:var(--tenue)}
-#ficha ol{list-style:none;margin:14px 0 0;padding:0}#ficha li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--alto)}#ficha li span{color:var(--sol);font-weight:700}
+#ficha .top{margin-top:10px;color:var(--sol);font-weight:900;font-size:22px}#ficha ol{list-style:none;margin:14px 0 0;padding:0}#ficha li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--alto)}#ficha li span{color:var(--sol);font-weight:700}
 #ficha .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .link{background:none;min-height:0;padding:0;border-radius:4px;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--linea);text-underline-offset:3px}
 .duelo{padding:12px 14px;border-radius:14px;background:var(--alto);margin-top:8px}.duelo p{margin:0}.duelo b{font-weight:900}.duelo .g{color:var(--menta)}.duelo .p{color:var(--coral)}
